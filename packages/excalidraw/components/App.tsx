@@ -604,6 +604,7 @@ class App extends React.Component<AppProps, AppState> {
 
   public flowChartCreator: FlowChartCreator = new FlowChartCreator();
   private flowChartNavigator: FlowChartNavigator = new FlowChartNavigator();
+  private forceUseGlobalPasteEvent: boolean = false;
 
   hitLinkElement?: NonDeletedExcalidrawElement;
   lastPointerDownEvent: React.PointerEvent<HTMLElement> | null = null;
@@ -727,6 +728,7 @@ class App extends React.Component<AppProps, AppState> {
         scrollToContent: this.scrollToContent,
         getSceneElements: this.getSceneElements,
         getAppState: () => this.state,
+        getApp: () => this,
         getFiles: () => this.files,
         getName: this.getName,
         registerAction: (action: Action) => {
@@ -2918,6 +2920,9 @@ class App extends React.Component<AppProps, AppState> {
   // Copy/paste
 
   private onCut = withBatchedUpdates((event: ClipboardEvent) => {
+    if (!this.props.useGlobalCutEvent) { 
+      return;
+    }
     const isExcalidrawActive = this.excalidrawContainerRef.current?.contains(
       document.activeElement,
     );
@@ -2930,6 +2935,9 @@ class App extends React.Component<AppProps, AppState> {
   });
 
   private onCopy = withBatchedUpdates((event: ClipboardEvent) => {
+    if (!this.props.useGlobalCopyEvent) { 
+      return;
+    }
     const isExcalidrawActive = this.excalidrawContainerRef.current?.contains(
       document.activeElement,
     );
@@ -2998,6 +3006,12 @@ class App extends React.Component<AppProps, AppState> {
 
   public pasteFromClipboard = withBatchedUpdates(
     async (event: ClipboardEvent) => {
+      if (
+        !this.props.useGlobalPasteEvent &&
+        this.forceUseGlobalPasteEvent === false
+      ) {
+        return;
+      }
       const isPlainPaste = !!IS_PLAIN_PASTE;
 
       // #686
