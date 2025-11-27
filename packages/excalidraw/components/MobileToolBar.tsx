@@ -40,6 +40,7 @@ import "./ToolIcon.scss";
 import "./MobileToolBar.scss";
 
 import type { AppClassProperties, ToolType, UIAppState } from "../types";
+import { ChangeCanvasBackground, ClearCanvas } from "./main-menu/DefaultItems";
 
 const SHAPE_TOOLS = [
   {
@@ -454,9 +455,12 @@ export const MobileToolBar = ({
           >
             {t("toolBar.laser")}
           </DropdownMenu.Item>
-          <div style={{ margin: "6px 0", fontSize: 14, fontWeight: 600 }}>
-            Generate
-          </div>
+          <DropdownMenu.Separator />
+          <ClearCanvas />
+          <DropdownMenu.Separator />
+          <ChangeCanvasBackground />
+          <DropdownMenu.Separator />
+          <div style={{ margin: "6px 0", fontSize: "0.75rem" }}>其他工具</div>
           {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
           <DropdownMenu.Item
             onSelect={() => app.setOpenDialog({ name: "ttd", tab: "mermaid" })}

@@ -190,7 +190,7 @@
     }
   },
   "search": {
-    "title": "Find on canvas",
+    "title": "Find text",
     "noMatch": "No matches found...",
     "singleResult": "result",
     "multipleResults": "results",

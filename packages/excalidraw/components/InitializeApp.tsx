@@ -19,11 +19,11 @@ export const InitializeApp = (props: Props) => {
 
   useEffect(() => {
     const updateLang = async () => {
+      const currentLang =
+        languages.find((lang) => lang.code === props.langCode) || defaultLang;
       await setLanguage(currentLang);
       setLoading(false);
     };
-    const currentLang =
-      languages.find((lang) => lang.code === props.langCode) || defaultLang;
     updateLang();
   }, [props.langCode]);
 

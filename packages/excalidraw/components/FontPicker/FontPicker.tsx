@@ -1,4 +1,4 @@
-import * as Popover from "@radix-ui/react-popover";
+// import * as Popover from "@radix-ui/react-popover";
 import clsx from "clsx";
 import React, { useCallback, useMemo } from "react";
 
@@ -6,17 +6,17 @@ import { FONT_FAMILY } from "@excalidraw/common";
 
 import type { FontFamilyValues } from "@excalidraw/element/types";
 
-import { t } from "../../i18n";
+import { t, type TranslationKeys } from "../../i18n";
 import { RadioSelection } from "../RadioSelection";
-import { ButtonSeparator } from "../ButtonSeparator";
+// import { ButtonSeparator } from "../ButtonSeparator";
 import {
-  FontFamilyCodeIcon,
+  // FontFamilyCodeIcon,
   FontFamilyNormalIcon,
   FreedrawIcon,
 } from "../icons";
 
-import { FontPickerList } from "./FontPickerList";
-import { FontPickerTrigger } from "./FontPickerTrigger";
+// import { FontPickerList } from "./FontPickerList";
+// import { FontPickerTrigger } from "./FontPickerTrigger";
 
 import "./FontPicker.scss";
 
@@ -24,21 +24,27 @@ export const DEFAULT_FONTS = [
   {
     value: FONT_FAMILY.Excalifont,
     icon: FreedrawIcon,
-    text: t("labels.handDrawn"),
+    label: "labels.handDrawn",
     testId: "font-family-hand-drawn",
   },
   {
-    value: FONT_FAMILY.Nunito,
+    value: FONT_FAMILY.None,
     icon: FontFamilyNormalIcon,
-    text: t("labels.normal"),
+    label: "labels.normal",
     testId: "font-family-normal",
   },
-  {
-    value: FONT_FAMILY["Comic Shanns"],
-    icon: FontFamilyCodeIcon,
-    text: t("labels.code"),
-    testId: "font-family-code",
-  },
+  // {
+  //   value: FONT_FAMILY.Nunito,
+  //   icon: FontFamilyNormalIcon,
+  //   text: t("labels.normal"),
+  //   testId: "font-family-normal",
+  // },
+  // {
+  //   value: FONT_FAMILY["Comic Shanns"],
+  //   icon: FontFamilyCodeIcon,
+  //   text: t("labels.code"),
+  //   testId: "font-family-code",
+  // },
 ];
 
 const defaultFontFamilies = new Set(DEFAULT_FONTS.map((x) => x.value));
@@ -95,13 +101,16 @@ export const FontPicker = React.memo(
           <div className="buttonList">
             <RadioSelection<FontFamilyValues | false>
               type="button"
-              options={defaultFonts}
+              options={defaultFonts.map((fontInfo) => ({
+                ...fontInfo,
+                text: t(fontInfo.label as unknown as TranslationKeys),
+              }))}
               value={selectedFontFamily}
               onClick={onSelectCallback}
             />
           </div>
         )}
-        {!compactMode && <ButtonSeparator />}
+        {/* {!compactMode && <ButtonSeparator />}
         <Popover.Root open={isOpened} onOpenChange={onPopupChange}>
           <FontPickerTrigger
             selectedFontFamily={selectedFontFamily}
@@ -119,7 +128,7 @@ export const FontPicker = React.memo(
               onClose={() => onPopupChange(false)}
             />
           )}
-        </Popover.Root>
+        </Popover.Root> */}
       </div>
     );
   },

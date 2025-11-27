@@ -149,6 +149,13 @@ const ExcalidrawBase = (props: ExcalidrawProps) => {
           aiEnabled={aiEnabled !== false}
           showDeprecatedFonts={showDeprecatedFonts}
           renderScrollbars={renderScrollbars}
+          useGlobalCopyEvent={props.useGlobalCopyEvent}
+          useGlobalCutEvent={props.useGlobalCutEvent}
+          useGlobalPasteEvent={props.useGlobalPasteEvent}
+          useGlobalDropEvent={props.useGlobalDropEvent}
+          onContextMenuCopy={props.onContextMenuCopy}
+          onContextMenuCut={props.onContextMenuCut}
+          onContextMenuPaste={props.onContextMenuPaste}
         >
           {children}
         </App>

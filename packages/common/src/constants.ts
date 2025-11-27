@@ -119,6 +119,7 @@ export const WINDOWS_EMOJI_FALLBACK_FONT = "Segoe UI Emoji";
  * - https://learn.microsoft.com/en-us/typography/opentype/spec/ibmfc
  */
 export const FONT_FAMILY = {
+  None: -1,
   Virgil: 1,
   Helvetica: 2,
   Cascadia: 3,

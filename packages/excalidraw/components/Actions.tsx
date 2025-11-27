@@ -65,6 +65,7 @@ import { ToolButton } from "./ToolButton";
 import { ToolPopover } from "./ToolPopover";
 import { Tooltip } from "./Tooltip";
 import DropdownMenu from "./dropdownMenu/DropdownMenu";
+import { ClearCanvas, ChangeCanvasBackground, SearchMenu } from "./main-menu/DefaultItems";
 import { PropertiesPopover } from "./PropertiesPopover";
 import {
   EmbedIcon,
@@ -1247,17 +1248,20 @@ export const ShapesSwitcher = ({
               {t("toolBar.lasso")}
             </DropdownMenu.Item>
           )}
-          <div style={{ margin: "6px 0", fontSize: 14, fontWeight: 600 }}>
-            Generate
-          </div>
-          {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
           <DropdownMenu.Item
             onSelect={() => app.setOpenDialog({ name: "ttd", tab: "mermaid" })}
             icon={mermaidLogoIcon}
             data-testid="toolbar-embeddable"
           >
-            {t("toolBar.mermaidToExcalidraw")}
+            Mermaid
           </DropdownMenu.Item>
+          <SearchMenu />
+          <DropdownMenu.Separator />
+          <ClearCanvas />
+          <DropdownMenu.Separator />
+          <ChangeCanvasBackground />
+          <DropdownMenu.Separator />
+          {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
           {app.props.aiEnabled !== false && app.plugins.diagramToCode && (
             <DropdownMenu.Item
               onSelect={() => app.onMagicframeToolSelect()}

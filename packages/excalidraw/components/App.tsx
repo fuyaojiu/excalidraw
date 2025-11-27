@@ -272,14 +272,14 @@ import type {
 import type { Mutable, ValueOf } from "@excalidraw/common/utility-types";
 
 import {
-  actionAddToLibrary,
+  // actionAddToLibrary,
   actionBringForward,
   actionBringToFront,
   actionCopy,
   actionCopyAsPng,
-  actionCopyAsSvg,
+  // actionCopyAsSvg,
   copyText,
-  actionCopyStyles,
+  // actionCopyStyles,
   actionCut,
   actionDeleteSelected,
   actionDuplicateSelection,
@@ -287,7 +287,7 @@ import {
   actionFlipHorizontal,
   actionFlipVertical,
   actionGroup,
-  actionPasteStyles,
+  // actionPasteStyles,
   actionSelectAll,
   actionSendBackward,
   actionSendToBack,
@@ -306,7 +306,7 @@ import {
 import { actionWrapTextInContainer } from "../actions/actionBoundText";
 import { actionToggleHandTool, zoomToFit } from "../actions/actionCanvas";
 import { actionPaste } from "../actions/actionClipboard";
-import { actionCopyElementLink } from "../actions/actionElementLink";
+// import { actionCopyElementLink } from "../actions/actionElementLink";
 import { actionUnlockAllElements } from "../actions/actionElementLock";
 import {
   actionRemoveAllElementsFromFrame,
@@ -598,7 +598,7 @@ class App extends React.Component<AppProps, AppState> {
   public libraryItemsFromStorage: LibraryItems | undefined;
   public id: string;
   private store: Store;
-  private history: History;
+  public history: History;
   public excalidrawContainerValue: {
     container: HTMLDivElement | null;
     id: string;
@@ -626,6 +626,7 @@ class App extends React.Component<AppProps, AppState> {
 
   public flowChartCreator: FlowChartCreator = new FlowChartCreator();
   private flowChartNavigator: FlowChartNavigator = new FlowChartNavigator();
+  private forceUseGlobalPasteEvent: boolean = false;
 
   hitLinkElement?: NonDeletedExcalidrawElement;
   lastPointerDownEvent: React.PointerEvent<HTMLElement> | null = null;
@@ -738,6 +739,7 @@ class App extends React.Component<AppProps, AppState> {
         scrollToContent: this.scrollToContent,
         getSceneElements: this.getSceneElements,
         getAppState: () => this.state,
+        getApp: () => this,
         getFiles: () => this.files,
         getName: this.getName,
         registerAction: (action: Action) => {
@@ -2975,6 +2977,9 @@ class App extends React.Component<AppProps, AppState> {
   // Copy/paste
 
   private onCut = withBatchedUpdates((event: ClipboardEvent) => {
+    if (!this.props.useGlobalCutEvent) {
+      return;
+    }
     const isExcalidrawActive = this.excalidrawContainerRef.current?.contains(
       document.activeElement,
     );
@@ -2987,6 +2992,9 @@ class App extends React.Component<AppProps, AppState> {
   });
 
   private onCopy = withBatchedUpdates((event: ClipboardEvent) => {
+    if (!this.props.useGlobalCopyEvent) { 
+      return;
+    }
     const isExcalidrawActive = this.excalidrawContainerRef.current?.contains(
       document.activeElement,
     );
@@ -3239,6 +3247,12 @@ class App extends React.Component<AppProps, AppState> {
 
   public pasteFromClipboard = withBatchedUpdates(
     async (event: ClipboardEvent) => {
+      if (
+        !this.props.useGlobalPasteEvent &&
+        this.forceUseGlobalPasteEvent === false
+      ) {
+        return;
+      }
       const isPlainPaste = !!IS_PLAIN_PASTE;
 
       // #686
@@ -10526,6 +10540,10 @@ class App extends React.Component<AppProps, AppState> {
   };
 
   private handleAppOnDrop = async (event: React.DragEvent<HTMLDivElement>) => {
+    if(!this.props.useGlobalDropEvent) {
+      return;
+    }
+
     const { x: sceneX, y: sceneY } = viewportCoordsToSceneCoords(
       event,
       this.state,
@@ -11150,29 +11168,36 @@ class App extends React.Component<AppProps, AppState> {
   private getContextMenuItems = (
     type: "canvas" | "element",
   ): ContextMenuItems => {
+    if (this.state.viewModeEnabled) {
+      return [actionCopyAsPng, actionToggleGridMode];
+    }
+
     const options: ContextMenuItems = [];
 
-    options.push(actionCopyAsPng, actionCopyAsSvg);
+    options.push(
+      actionCopyAsPng,
+      // actionCopyAsSvg
+    );
 
     // canvas contextMenu
     // -------------------------------------------------------------------------
 
     if (type === "canvas") {
-      if (this.state.viewModeEnabled) {
-        return [
-          ...options,
-          actionToggleGridMode,
-          actionToggleZenMode,
-          actionToggleViewMode,
-          actionToggleStats,
-        ];
-      }
+      // if (this.state.viewModeEnabled) {
+      //   return [
+      //     ...options,
+      //     actionToggleGridMode,
+      //     actionToggleZenMode,
+      //     actionToggleViewMode,
+      //     actionToggleStats,
+      //   ];
+      // }
 
       return [
         actionPaste,
         CONTEXT_MENU_SEPARATOR,
         actionCopyAsPng,
-        actionCopyAsSvg,
+        // actionCopyAsSvg,
         copyText,
         CONTEXT_MENU_SEPARATOR,
         actionSelectAll,
@@ -11189,11 +11214,7 @@ class App extends React.Component<AppProps, AppState> {
     // element contextMenu
     // -------------------------------------------------------------------------
 
-    options.push(copyText);
-
-    if (this.state.viewModeEnabled) {
-      return [actionCopy, ...options];
-    }
+    // options.push(copyText);
 
     const zIndexActions: ContextMenuItems =
       this.editorInterface.formFactor === "desktop"
@@ -11220,9 +11241,9 @@ class App extends React.Component<AppProps, AppState> {
       CONTEXT_MENU_SEPARATOR,
       ...options,
       CONTEXT_MENU_SEPARATOR,
-      actionCopyStyles,
-      actionPasteStyles,
-      CONTEXT_MENU_SEPARATOR,
+      // actionCopyStyles,
+      // actionPasteStyles,
+      // CONTEXT_MENU_SEPARATOR,
       actionGroup,
       actionTextAutoResize,
       actionUnbindText,
@@ -11230,7 +11251,7 @@ class App extends React.Component<AppProps, AppState> {
       actionWrapTextInContainer,
       actionUngroup,
       CONTEXT_MENU_SEPARATOR,
-      actionAddToLibrary,
+      // actionAddToLibrary,
       ...zIndexActions,
       CONTEXT_MENU_SEPARATOR,
       actionFlipHorizontal,
@@ -11239,7 +11260,7 @@ class App extends React.Component<AppProps, AppState> {
       actionToggleLinearEditor,
       CONTEXT_MENU_SEPARATOR,
       actionLink,
-      actionCopyElementLink,
+      // actionCopyElementLink,
       CONTEXT_MENU_SEPARATOR,
       actionDuplicateSelection,
       actionToggleElementLock,
@@ -11452,11 +11473,11 @@ class App extends React.Component<AppProps, AppState> {
     };
   }
 
-  private async updateLanguage() {
+  private updateLanguage() {
     const currentLang =
       languages.find((lang) => lang.code === this.props.langCode) ||
       defaultLang;
-    await setLanguage(currentLang);
+    setLanguage(currentLang);
     this.setAppState({});
   }
 }

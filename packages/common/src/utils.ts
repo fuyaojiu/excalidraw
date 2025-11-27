@@ -20,6 +20,7 @@ import {
   ENV,
   FONT_FAMILY,
   getFontFamilyFallbacks,
+  SANS_SERIF_GENERIC_FONT,
   WINDOWS_EMOJI_FALLBACK_FONT,
 } from "./constants";
 
@@ -98,6 +99,11 @@ export const getFontFamilyString = ({
 }: {
   fontFamily: FontFamilyValues;
 }) => {
+  // When FONT_FAMILY.None is selected, use browser default font (sans-serif)
+  // This will respect the browser's default font settings (e.g., Chrome's default font)
+  if (fontFamily === FONT_FAMILY.None) {
+    return SANS_SERIF_GENERIC_FONT;
+  }
   for (const [fontFamilyString, id] of Object.entries(FONT_FAMILY)) {
     if (id === fontFamily) {
       return `${fontFamilyString}${getFontFamilyFallbacks(id)

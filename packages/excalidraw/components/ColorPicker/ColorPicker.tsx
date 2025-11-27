@@ -316,7 +316,7 @@ export const ColorPicker = ({
     openRef.current = appState.openPopup;
   }, [appState.openPopup]);
   const stylesPanelMode = useStylesPanelMode();
-  const isCompactMode = stylesPanelMode !== "full";
+  const isPhoneMode = stylesPanelMode === "mobile";
 
   return (
     <div>
@@ -324,10 +324,10 @@ export const ColorPicker = ({
         role="dialog"
         aria-modal="true"
         className={clsx("color-picker-container", {
-          "color-picker-container--no-top-picks": isCompactMode,
+          "color-picker-container--no-top-picks": !isPhoneMode,
         })}
       >
-        {!isCompactMode && (
+        {!isPhoneMode && (
           <TopPicks
             activeColor={color}
             onChange={onChange}
@@ -335,7 +335,7 @@ export const ColorPicker = ({
             topPicks={topPicks}
           />
         )}
-        {!isCompactMode && <ButtonSeparator />}
+        {!isPhoneMode && <ButtonSeparator />}
         <Popover.Root
           open={appState.openPopup === type}
           onOpenChange={(open) => {

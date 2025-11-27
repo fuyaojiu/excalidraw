@@ -26,6 +26,10 @@ export const actionCopy = register({
   icon: DuplicateIcon,
   trackEvent: { category: "element" },
   perform: async (elements, appState, event: ClipboardEvent | null, app) => {
+    if (app.props.onContextMenuCopy) { 
+      app.props.onContextMenuCopy();
+      return false;
+    }
     const elementsToCopy = app.scene.getSelectedElements({
       selectedElementIds: appState.selectedElementIds,
       includeBoundTextElement: true,
@@ -57,6 +61,10 @@ export const actionPaste = register({
   label: "labels.paste",
   trackEvent: { category: "element" },
   perform: async (elements, appState, data, app) => {
+    if (app.props.onContextMenuPaste) { 
+      app.props.onContextMenuPaste();
+      return false;
+    }
     let types;
     try {
       types = await readSystemClipboard();
@@ -115,10 +123,16 @@ export const actionCut = register({
   icon: cutIcon,
   trackEvent: { category: "element" },
   perform: (elements, appState, event: ClipboardEvent | null, app) => {
+    if (app.props.onContextMenuCut) { 
+      app.props.onContextMenuCut();
+      return false;
+    }
     actionCopy.perform(elements, appState, event, app);
     return actionDeleteSelected.perform(elements, appState, null, app);
   },
-  keyTest: (event) => event[KEYS.CTRL_OR_CMD] && event.key === KEYS.X,
+  // don't supply a shortcut since we handle this conditionally via onCut event
+  keyTest: undefined,
+  // keyTest: (event) => event[KEYS.CTRL_OR_CMD] && event.key === KEYS.X,
 });
 
 export const actionCopyAsSvg = register({

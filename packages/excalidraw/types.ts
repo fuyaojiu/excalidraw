@@ -630,6 +630,13 @@ export interface ExcalidrawProps {
   aiEnabled?: boolean;
   showDeprecatedFonts?: boolean;
   renderScrollbars?: boolean;
+  useGlobalCopyEvent?: boolean;
+  useGlobalCutEvent?: boolean;
+  useGlobalPasteEvent?: boolean;
+  useGlobalDropEvent?: boolean;
+  onContextMenuCopy?: () => void;
+  onContextMenuCut?: () => void;
+  onContextMenuPaste?: () => void;
 }
 
 export type SceneData = {
@@ -839,6 +846,7 @@ export interface ExcalidrawImperativeAPI {
   };
   getSceneElements: InstanceType<typeof App>["getSceneElements"];
   getAppState: () => InstanceType<typeof App>["state"];
+  getApp: () => InstanceType<typeof App>;
   getFiles: () => InstanceType<typeof App>["files"];
   getName: InstanceType<typeof App>["getName"];
   scrollToContent: InstanceType<typeof App>["scrollToContent"];

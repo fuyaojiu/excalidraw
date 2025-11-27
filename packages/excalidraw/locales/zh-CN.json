@@ -58,7 +58,7 @@
     "fontFamily": "字体",
     "addWatermark": "添加 “使用 Excalidraw 创建” 水印",
     "handDrawn": "手写",
-    "normal": "普通",
+    "normal": "标准",
     "code": "代码",
     "small": "小",
     "medium": "中",
@@ -190,7 +190,7 @@
     }
   },
   "search": {
-    "title": "在画布上查找",
+    "title": "查找文本",
     "noMatch": "无匹配项…",
     "singleResult": "结果",
     "multipleResults": "结果",
